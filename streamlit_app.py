@@ -194,7 +194,8 @@ with node1_column:
     if st.button("Probar conexión nodo 1", use_container_width=True):
         _, error = connect_db(node1_connection_string)
         if error:
-            st.error(f"Nodo 1: {error}")
+            st.error(
+                f"Nodo 1: {error}. Sugerencia: revisa cadena, credenciales, conectividad y que los drivers (oracledb/cx_Oracle) estén instalados.")
         else:
             st.success("Nodo 1 conectado correctamente.")
 
@@ -202,7 +203,8 @@ with node2_column:
     if st.button("Probar conexión nodo 2", use_container_width=True):
         _, error = connect_db(node2_connection_string)
         if error:
-            st.error(f"Nodo 2: {error}")
+            st.error(
+                f"Nodo 2: {error}. Sugerencia: revisa cadena, credenciales, conectividad y que los drivers (oracledb/cx_Oracle) estén instalados.")
         else:
             st.success("Nodo 2 conectado correctamente.")
 
@@ -221,7 +223,7 @@ with execute_node1:
             else:
                 rows1, query_error1 = execute_query(engine1, query_node1)
                 if query_error1:
-                    st.error(f"Nodo 1: {query_error1}")
+                    st.error(f"Nodo 1 - error al ejecutar consulta: {query_error1}. Revisa sintaxis y permisos.")
                 else:
                     metrics1 = parse_metrics_rows(rows1)
                     if metrics1:
@@ -244,7 +246,7 @@ with execute_node2:
             else:
                 rows2, query_error2 = execute_query(engine2, query_node2)
                 if query_error2:
-                    st.error(f"Nodo 2: {query_error2}")
+                    st.error(f"Nodo 2 - error al ejecutar consulta: {query_error2}. Revisa sintaxis y permisos.")
                 else:
                     metrics2 = parse_metrics_rows(rows2)
                     if metrics2:
@@ -268,7 +270,7 @@ with execute_balance:
                 else:
                     rows1, query_error1 = execute_query(engine1, query_balance)
                     if query_error1:
-                        st.error(f"Nodo 1: {query_error1}")
+                            st.error(f"Nodo 1 - error al ejecutar consulta de balance: {query_error1}. Revisa sintaxis y permisos.")
                     else:
                         metrics1 = parse_metrics_rows(rows1)
                         if metrics1 and metrics1.get("balance_percentage") is not None:
@@ -286,7 +288,7 @@ with execute_balance:
                 else:
                     rows2, query_error2 = execute_query(engine2, query_balance)
                     if query_error2:
-                        st.error(f"Nodo 2: {query_error2}")
+                            st.error(f"Nodo 2 - error al ejecutar consulta de balance: {query_error2}. Revisa sintaxis y permisos.")
                     else:
                         metrics2 = parse_metrics_rows(rows2)
                         if metrics2 and metrics2.get("balance_percentage") is not None:

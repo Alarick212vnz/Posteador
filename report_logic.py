@@ -226,14 +226,22 @@ def analyze_grafana_image(pil_img: Image.Image) -> dict[str, Any]:
     Si faltan dependencias devuelve un dict con clave `error`.
     """
     if pytesseract is None:
-        return {"metrics": [], "overall": "Amarillo", "error": "pytesseract not available"}
+        return {
+            "metrics": [],
+            "overall": "Amarillo",
+            "error": "pytesseract no disponible: instala la librería 'pytesseract' y el binario Tesseract en el sistema. Ver README para más detalles.",
+        }
 
     if pil_img is None:
         return {"metrics": [], "overall": "Amarillo", "error": "no image provided"}
 
     # Necesitamos numpy para convertir PIL->array; si falta, devolver error claro
     if np is None:
-        return {"metrics": [], "overall": "Amarillo", "error": "numpy not available"}
+        return {
+            "metrics": [],
+            "overall": "Amarillo",
+            "error": "numpy no disponible: instala 'numpy' en el entorno (pip install numpy).",
+        }
 
     try:
         arr = np.array(pil_img)
@@ -246,4 +254,9 @@ def analyze_grafana_image(pil_img: Image.Image) -> dict[str, Any]:
         ocr_data = pytesseract.image_to_data(pil_img, output_type=pytesseract.Output.DICT)
         return analyze_from_ocr_data(ocr_data, img_cv)
     except Exception as e:
-        return {"metrics": [], "overall": "Amarillo", "error": f"pytesseract: {e}"}
+        # Mantener palabra 'pytesseract' en el mensaje para los tests y dar contexto útil
+        return {
+            "metrics": [],
+            "overall": "Amarillo",
+            "error": f"pytesseract: {e} — verifica que Tesseract esté instalado y en PATH, o revisa la imagen de entrada.",
+        }
