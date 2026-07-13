@@ -246,4 +246,4 @@ def analyze_grafana_image(pil_img: Image.Image) -> dict[str, Any]:
         ocr_data = pytesseract.image_to_data(pil_img, output_type=pytesseract.Output.DICT)
         return analyze_from_ocr_data(ocr_data, img_cv)
     except Exception as e:
-        return {"metrics": [], "overall": "Amarillo", "error": str(e)}
+        return {"metrics": [], "overall": "Amarillo", "error": f"pytesseract: {e}"}
